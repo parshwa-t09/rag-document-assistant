@@ -1,0 +1,90 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>RAG Studio | Document Assistant</title>
+    <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+
+    <aside class="sidebar">
+        <h2>RAG Studio</h2>
+        <p class="muted">Document Intelligence</p>
+
+        <button id="new-chat">+ New Chat</button>
+
+        <h4>DOCUMENT WORKSPACE</h4>
+
+        <div class="upload-box">
+            <input type="file" id="pdf-file" accept=".pdf">
+            <button id="upload-btn">Upload PDF</button>
+            <small>Maximum file size: 10 MB</small>
+        </div>
+
+        <p id="upload-status" role="status"></p>
+
+        <h4>SESSION STATISTICS</h4>
+
+        <div class="stat">
+            <span>Questions asked</span>
+            <strong id="question-count">0</strong>
+        </div>
+
+        <div class="stat">
+            <span>PDFs uploaded</span>
+            <strong id="document-count">0</strong>
+        </div>
+
+        <h4>TECHNOLOGY STACK</h4>
+
+        <div class="technology">Gemini LLM</div>
+        <div class="technology">ChromaDB</div>
+        <div class="technology">FastAPI</div>
+
+    </aside>
+
+    <main class="main-panel">
+
+        <header>
+            <div>
+                <h2>Document Assistant</h2>
+                <p class="muted">Retrieval-Augmented Generation</p>
+            </div>
+
+            <span id="server-status">Checking backend...</span>
+        </header>
+
+        <section id="chat-box" aria-live="polite">
+
+            <div class="message assistant">
+                Welcome to RAG Studio!
+                Upload a PDF or ask a question about
+                your existing indexed documents.
+            </div>
+
+        </section>
+
+        <form id="chat-form">
+            <input
+                type="text"
+                id="question"
+                placeholder="Ask about your documents..."
+                maxlength="1000"
+                required
+            >
+            <button id="send-btn" type="submit">Send</button>
+        </form>
+
+        <footer>
+            AI-generated answers should be verified
+            against the original document.
+        </footer>
+
+    </main>
+
+    <script src="/static/script.js"></script>
+
+</body>
+</html>

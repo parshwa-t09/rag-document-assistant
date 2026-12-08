@@ -1,0 +1,17 @@
+# Secret credentials
+.env
+
+# Virtual environment
+venv/
+
+# Python cache
+__pycache__/
+*.pyc
+.pytest_cache/
+
+# Vector database
+chroma_db/
+
+# Private documents
+data/*
+!data/company_policy.pdf
